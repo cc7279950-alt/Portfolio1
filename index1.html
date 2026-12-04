@@ -1,0 +1,1171 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kaelen Vance — Staff UI/UX Designer &amp; Design Engineer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#D0BCFF',
+        'on-primary': '#3C0091',
+        'primary-container': '#A078FF',
+        'on-primary-container': '#14003B',
+        'electric-purple': '#8B5CF6',
+        'secondary': '#D0BCFF',
+        'on-secondary': '#372464',
+        'secondary-container': '#513E7F',
+        'on-secondary-container': '#C3ADF7',
+        'tertiary': '#FFB869',
+        'on-tertiary': '#482900',
+        'tertiary-container': '#CA801E',
+        'on-tertiary-container': '#190B00',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'background': '#15121B',
+        'on-background': '#E7E0ED',
+        'surface': '#15121B',
+        'surface-dim': '#15121B',
+        'surface-bright': '#3B3742',
+        'surface-container-lowest': '#0F0D15',
+        'surface-container-low': '#1D1A23',
+        'surface-container': '#211E27',
+        'surface-container-high': '#2C2832',
+        'surface-container-highest': '#37333D',
+        'on-surface': '#E7E0ED',
+        'surface-variant': '#494454',
+        'on-surface-variant': '#CBC3D7',
+        'outline': '#958EA0',
+        'outline-variant': '#494454',
+        'inverse-surface': '#E7E0ED',
+        'inverse-on-surface': '#322F39',
+        'inverse-primary': '#6D3BD7',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Source Code Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'card-lift': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'card-lift': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-lift': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&amp;family=Alata&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float-slow {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-float-slow { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <div class="min-h-[1024px] flex flex-col relative overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Ambient Subtle Radial Backdrop (purely tonal, no neon blobs) -->
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-10%,rgba(160,120,255,0.14),transparent)]"></div>
+
+    <!-- Sticky Glassmorphic Navigation -->
+    <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-surface/80 border-b border-outline-variant/50">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-4 flex items-center justify-between gap-4">
+        <a href="#hero" class="flex items-center gap-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm">
+          <span class="w-8 h-8 rounded-DEFAULT bg-primary-container text-on-primary-container flex items-center justify-center font-headline text-title-md">V</span>
+          <span class="font-headline text-title-lg text-on-surface tracking-tight">Vance Studio</span>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-8">
+          <a href="#about" class="font-headline text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">About</a>
+          <a href="#projects" class="font-headline text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Work</a>
+          <a href="#showcase" class="font-headline text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Showcase</a>
+          <a href="#process" class="font-headline text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Process</a>
+          <a href="#contact" class="font-headline text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <a href="#contact" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-primary-container text-on-primary-container font-headline text-label-lg transition-transform duration-state-change ease-state-change hover:scale-[1.02] hover:bg-primary active:scale-[0.98]">
+            <span data-design-text-token="label-lg">Book a Call</span>
+          </a>
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-high text-on-surface border border-outline-variant">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Drawer -->
+      <div id="mobile-menu" class="hidden md:hidden border-t border-outline-variant/50 bg-surface-container-low px-gutter-md py-4">
+        <nav aria-label="Mobile Navigation" class="flex flex-col gap-3">
+          <a href="#about" class="font-headline text-title-md text-on-surface-variant hover:text-on-surface py-1">About</a>
+          <a href="#projects" class="font-headline text-title-md text-on-surface-variant hover:text-on-surface py-1">Featured Work</a>
+          <a href="#showcase" class="font-headline text-title-md text-on-surface-variant hover:text-on-surface py-1">Design Showcase</a>
+          <a href="#process" class="font-headline text-title-md text-on-surface-variant hover:text-on-surface py-1">Design Process</a>
+          <a href="#contact" class="font-headline text-title-md text-primary py-1">Book a Call</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="relative z-10 flex-1">
+
+      <!-- 1. HERO SECTION -->
+      <section id="hero" class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl pt-14 pb-20 md:pt-20 md:pb-28">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <!-- Left Editorial Column -->
+          <div class="lg:col-span-6 flex flex-col gap-6">
+            <div class="inline-flex">
+              <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface-container-high border border-primary/40 text-primary font-label text-label-md">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">bolt</span>
+                <span data-design-text-token="label-md">Available for Q1 Product Engagements</span>
+              </span>
+            </div>
+
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+              Designing <span class="text-primary">category-defining</span> software &amp; digital products.
+            </h1>
+
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+              I&#39;m Kaelen Vance, a Staff UI/UX Designer &amp; Design Engineer crafting high-craft SaaS platforms, fintech mobile apps, and AI-native interfaces for ambitious teams.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="#showcase" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-primary-container text-on-primary-container font-headline text-label-lg transition-transform duration-state-change ease-state-change hover:scale-[1.02] hover:bg-primary active:scale-[0.98]">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_outward</span>
+                <span data-design-text-token="label-lg">Explore Design Showcase</span>
+              </a>
+              <a href="#projects" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-surface-container-high text-on-surface border border-outline-variant font-headline text-label-lg transition-colors duration-state-change hover:bg-surface-bright hover:border-primary/50">
+                <span data-design-text-token="label-lg">View Case Studies</span>
+              </a>
+            </div>
+
+            <!-- Proof Metrics -->
+            <div class="grid grid-cols-3 gap-6 pt-6 border-t border-outline-variant/60">
+              <div>
+                <p class="font-display text-headline-lg-mobile md:text-headline-lg text-on-surface tabular-nums">8+ yrs</p>
+                <p class="font-label text-label-md text-on-surface-variant">Product Craft</p>
+              </div>
+              <div>
+                <p class="font-display text-headline-lg-mobile md:text-headline-lg text-on-surface tabular-nums">42</p>
+                <p class="font-label text-label-md text-on-surface-variant">Shipped Products</p>
+              </div>
+              <div>
+                <p class="font-display text-headline-lg-mobile md:text-headline-lg text-primary tabular-nums">$1.4B+</p>
+                <p class="font-label text-label-md text-on-surface-variant">Client Valuation</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Hero Interactive Device Frame Composition -->
+          <div class="lg:col-span-6 relative">
+            <!-- Desktop Browser Mockup Frame -->
+            <div class="rounded-xl bg-surface-container border border-outline-variant/80 shadow-2xl overflow-hidden backdrop-blur-md">
+              <!-- Browser Chrome -->
+              <div class="px-4 py-3 bg-surface-container-lowest border-b border-outline-variant/60 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-outline-variant"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-outline-variant"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-primary-container"></span>
+                </div>
+                <span class="font-label text-label-sm text-outline">pulseos.app / telemetry</span>
+                <span class="font-label text-label-sm text-success">LIVE</span>
+              </div>
+
+              <!-- Embedded High-Craft SaaS UI -->
+              <div class="p-5 flex flex-col gap-4 bg-surface-container-low">
+                <div class="flex items-center justify-between gap-4">
+                  <div>
+                    <p class="font-label text-label-sm text-outline uppercase">Net Revenue Retention</p>
+                    <p class="font-headline text-headline-md text-on-surface tabular-nums">$4,284,910 <span class="font-label text-label-md text-success">+18.4%</span></p>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm">30D</span>
+                    <span class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">90D</span>
+                  </div>
+                </div>
+
+                <!-- SVG Area Chart -->
+                <div class="rounded-lg bg-surface-container p-4 border border-outline-variant/40">
+                  <svg viewBox="0 0 420 120" class="w-full h-28 overflow-visible" role="img" aria-label="Revenue growth telemetry chart">
+                    <defs>
+                      <linearGradient id="heroChartGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#A078FF" stop-opacity="0.45"></stop>
+                        <stop offset="100%" stop-color="#A078FF" stop-opacity="0"></stop>
+                      </linearGradient>
+                    </defs>
+                    <path d="M0,98 C50,92 80,68 130,72 C180,76 210,42 260,36 C310,30 350,18 420,8 L420,120 L0,120 Z" fill="url(#heroChartGrad)"></path>
+                    <path d="M0,98 C50,92 80,68 130,72 C180,76 210,42 260,36 C310,30 350,18 420,8" fill="none" stroke="#D0BCFF" stroke-width="2.5" stroke-linecap="round"></path>
+                    <circle cx="260" cy="36" r="4.5" fill="#A078FF" stroke="#15121B" stroke-width="2"></circle>
+                    <circle cx="420" cy="8" r="4.5" fill="#34D399" stroke="#15121B" stroke-width="2"></circle>
+                  </svg>
+                </div>
+
+                <!-- Mini Metrics Row -->
+                <div class="grid grid-cols-3 gap-3">
+                  <div class="p-3 rounded-md bg-surface-container border border-outline-variant/40">
+                    <p class="font-label text-label-sm text-outline">Active Seats</p>
+                    <p class="font-headline text-title-md text-on-surface tabular-nums">128,490</p>
+                  </div>
+                  <div class="p-3 rounded-md bg-surface-container border border-outline-variant/40">
+                    <p class="font-label text-label-sm text-outline">API Latency</p>
+                    <p class="font-headline text-title-md text-primary tabular-nums">24 ms</p>
+                  </div>
+                  <div class="p-3 rounded-md bg-surface-container border border-outline-variant/40">
+                    <p class="font-label text-label-sm text-outline">Churn Rate</p>
+                    <p class="font-headline text-title-md text-success tabular-nums">0.82%</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating Mobile Device Frame Overlay -->
+            <div class="hidden sm:block absolute -bottom-8 -right-4 w-52 rounded-xl bg-surface-container-lowest border-2 border-outline-variant p-3 shadow-2xl">
+              <div class="w-12 h-1 rounded-full bg-surface-container-highest mx-auto mb-2.5"></div>
+              <div class="rounded-md bg-surface-container p-3 flex flex-col gap-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-primary">NOVAPAY</span>
+                  <span class="material-symbols-outlined text-body-md text-on-surface-variant" aria-hidden="true">contactless</span>
+                </div>
+                <div>
+                  <p class="font-label text-label-sm text-outline">Total Balance</p>
+                  <p class="font-headline text-title-lg text-on-surface tabular-nums">$84,210.50</p>
+                </div>
+                <div class="flex items-center justify-between pt-1 border-t border-outline-variant/40">
+                  <span class="font-label text-label-sm text-success">+$3,400</span>
+                  <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Send</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. ABOUT ME SECTION -->
+      <section id="about" class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-20 border-t border-outline-variant/40">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-5">
+            <div class="rounded-xl overflow-hidden border border-outline-variant bg-surface-container p-2">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAMlNhvcoPJqnsq6PfFJvL3aW_Hc6Py9hOf7KvkCcHjdSlD0GNgGW6vhSO5Vr8ADzURVGvFgfvX7wOvQIOcfkqiK6-hheHU_TfwQn4-yeTIO46cljExl1EkXoBwhbysq4zEWTsPagXr6b-OP-u6jEZ6cZTfRvnSVOuyRA2Q5bN5aQmJrLR-hJx_UuMgD9JsgukaVnwe0GhRrOPjltwlAbEn93efk1LEOONU7PUsQrrn1T-xTbV3bgMjZEio0w" alt="Portrait of Kaelen Vance, Staff UI/UX Designer" class="w-full h-96 object-cover rounded-lg">
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 flex flex-col gap-6">
+            <span class="font-label text-label-md text-primary uppercase tracking-wider">About Me</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+              Bridging systems thinking with pixel-accurate engineering.
+            </h2>
+            <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+              Over the past eight years, I have partnered with seed-stage founders and Fortune 500 product orgs to turn complex, data-dense workflows into effortless interfaces. I don&#39;t hand off static pictures—I architect scalable design systems, interactive prototypes, and production-ready front-end code.
+            </p>
+            <p class="font-body text-body-md text-on-surface-variant max-w-prose text-pretty">
+              Previously Staff Product Designer at Linear-scale B2B startups and Lead Design Technologist for global fintech platforms. Recognized with 4× Awwwards Site of the Day honors.
+            </p>
+
+            <!-- Client / Recognition Strip -->
+            <div class="pt-4 border-t border-outline-variant/50 flex flex-wrap items-center gap-8">
+              <span class="font-label text-label-md text-outline">TRUSTED BY TEAMS AT</span>
+              <div class="flex flex-wrap items-center gap-6 font-headline text-title-md text-on-surface-variant">
+                <span>PulseOS</span>
+                <span>NovaPay</span>
+                <span>VitalsMD</span>
+                <span>Cortex AI</span>
+                <span>Kinetix</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. FEATURED PROJECTS (Deep-Dive Case Studies) -->
+      <section id="projects" class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-20 border-t border-outline-variant/40">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div class="flex flex-col gap-3">
+            <span class="font-label text-label-md text-primary uppercase tracking-wider">Featured Projects</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+              Selected case studies with measurable product impact.
+            </h2>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant max-w-md text-pretty">
+            Click any case study to inspect the full problem framing, system architecture, and live interface breakdown.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+          <!-- Featured 1: PulseOS SaaS -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-xl bg-surface-container border border-outline-variant p-6 flex flex-col justify-between gap-6 transition-transform duration-card-lift ease-card-lift hover:-translate-y-1 hover:border-primary/60">
+            <div class="flex flex-col gap-4">
+              <div class="rounded-lg bg-surface-container-lowest border border-outline-variant/60 p-4 flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-primary">SAAS TELEMETRY</span>
+                  <span class="font-label text-label-sm text-success tabular-nums">+42% Activation</span>
+                </div>
+                <div class="flex items-end gap-1.5 h-16 pt-2">
+                  <div class="flex-1 bg-surface-container-highest rounded-sm h-6"></div>
+                  <div class="flex-1 bg-surface-container-highest rounded-sm h-9"></div>
+                  <div class="flex-1 bg-secondary-container rounded-sm h-11"></div>
+                  <div class="flex-1 bg-primary-container rounded-sm h-14"></div>
+                  <div class="flex-1 bg-primary rounded-sm h-16"></div>
+                </div>
+              </div>
+
+              <header class="flex flex-col gap-1">
+                <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">PulseOS Revenue Cloud</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Enterprise SaaS · Design System &amp; Web App</p>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                Re-architected multi-tenant cohort analytics and automated onboarding, lifting enterprise trial conversion by 42%.
+              </p>
+            </div>
+
+            <footer class="pt-4 border-t border-outline-variant/50 flex items-center justify-between gap-3">
+              <span class="font-label text-label-md text-outline">2025 · 14 Weeks</span>
+              <button type="button" data-case-id="pulseos" class="open-case-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface-container-high text-on-surface font-headline text-label-lg hover:bg-primary-container hover:text-on-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Inspect Case</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Featured 2: NovaPay Banking -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-xl bg-surface-container border border-outline-variant p-6 flex flex-col justify-between gap-6 transition-transform duration-card-lift ease-card-lift hover:-translate-y-1 hover:border-primary/60">
+            <div class="flex flex-col gap-4">
+              <div class="rounded-lg bg-surface-container-lowest border border-outline-variant/60 p-4 flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-primary">MOBILE BANKING</span>
+                  <span class="font-label text-label-sm text-success tabular-nums">$2.1B Volume</span>
+                </div>
+                <div class="rounded-md bg-gradient-to-br from-secondary-container to-surface-container-high p-3 border border-primary/30 flex items-center justify-between">
+                  <div>
+                    <p class="font-label text-label-sm text-on-secondary-container">VIRTUAL VAULT</p>
+                    <p class="font-headline text-title-md text-on-surface tabular-nums">•••• 4829</p>
+                  </div>
+                  <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">verified_user</span>
+                </div>
+              </div>
+
+              <header class="flex flex-col gap-1">
+                <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">NovaPay Global Treasury</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Fintech · iOS, Android &amp; Card Controls</p>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                Designed biometric instant-transfer flows and multi-currency virtual cards serving 420K+ active founders.
+              </p>
+            </div>
+
+            <footer class="pt-4 border-t border-outline-variant/50 flex items-center justify-between gap-3">
+              <span class="font-label text-label-md text-outline">2025 · 10 Weeks</span>
+              <button type="button" data-case-id="novapay" class="open-case-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface-container-high text-on-surface font-headline text-label-lg hover:bg-primary-container hover:text-on-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Inspect Case</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Featured 3: VitalsMD Healthcare -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-xl bg-surface-container border border-outline-variant p-6 flex flex-col justify-between gap-6 transition-transform duration-card-lift ease-card-lift hover:-translate-y-1 hover:border-primary/60">
+            <div class="flex flex-col gap-4">
+              <div class="rounded-lg bg-surface-container-lowest border border-outline-variant/60 p-4 flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-primary">CLINICAL AI</span>
+                  <span class="font-label text-label-sm text-success tabular-nums">-38% Triage Time</span>
+                </div>
+                <div class="flex items-center justify-between gap-3 py-2">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-success"></span>
+                    <span class="font-label text-label-md text-on-surface tabular-nums">98% SpO2</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-primary-container"></span>
+                    <span class="font-label text-label-md text-on-surface tabular-nums">72 BPM</span>
+                  </div>
+                </div>
+              </div>
+
+              <header class="flex flex-col gap-1">
+                <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">VitalsMD Triage Console</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Healthcare · Real-Time Clinical Dashboard</p>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                Unified ICU telemetry and AI-assisted diagnostic summaries into a zero-glare dark workspace for clinicians.
+              </p>
+            </div>
+
+            <footer class="pt-4 border-t border-outline-variant/50 flex items-center justify-between gap-3">
+              <span class="font-label text-label-md text-outline">2024 · 16 Weeks</span>
+              <button type="button" data-case-id="vitalsmd" class="open-case-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface-container-high text-on-surface font-headline text-label-lg hover:bg-primary-container hover:text-on-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Inspect Case</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+              </button>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4. DESIGN SHOWCASE (All 8 Industries in Device Frames & Interactive Cards) -->
+      <section id="showcase" class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-20 border-t border-outline-variant/40">
+        <div class="flex flex-col gap-4 mb-8">
+          <span class="font-label text-label-md text-primary uppercase tracking-wider">Design Showcase</span>
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+              Eight industries, crafted in high-fidelity device frames.
+            </h2>
+            <p class="font-body text-body-md text-on-surface-variant max-w-md text-pretty">
+              Filter by domain to inspect interactive UI mockups across SaaS, E-Commerce, Banking, Healthcare, Real Estate, Travel, Food Delivery, and AI.
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Category Filter Chips -->
+        <div role="tablist" aria-label="Filter showcase by industry" class="flex flex-wrap items-center gap-2.5 mb-10">
+          <button type="button" data-filter="all" class="showcase-filter px-4 py-2 rounded-full bg-primary-container text-on-primary-container font-label text-label-md transition-colors duration-state-change">All (8)</button>
+          <button type="button" data-filter="saas" class="showcase-filter px-4 py-2 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change">SaaS Dashboards</button>
+          <button type="button" data-filter="ecommerce" class="showcase-filter px-4 py-2 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change">E-Commerce</button>
+          <button type="button" data-filter="banking" class="showcase-filter px-4 py-2 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Banking Apps</button>
+          <button type="button" data-filter="healthcare" class="showcase-filter px-4 py-2 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Healthcare</button>
+          <button type="button" data-filter="realestate" class="showcase-filter px-4 py-2 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Real Estate</button>
+          <button type="button" data-filter="travel" class="showcase-filter px-4 py-2 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Travel Booking</button>
+          <button type="button" data-filter="food" class="showcase-filter px-4 py-2 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Food Delivery</button>
+          <button type="button" data-filter="ai" class="showcase-filter px-4 py-2 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change">AI Dashboards</button>
+        </div>
+
+        <!-- 8-Card Showcase Grid -->
+        <div id="showcase-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+
+          <!-- 1. SaaS Dashboard (Browser Frame) -->
+          <article data-category="saas" class="showcase-card h-full rounded-xl bg-surface-container border border-outline-variant p-6 flex flex-col justify-between gap-5 transition-transform duration-card-lift ease-card-lift hover:-translate-y-1 hover:border-primary/60">
+            <div class="rounded-lg bg-surface-container-lowest border border-outline-variant/70 overflow-hidden">
+              <div class="px-3.5 py-2 bg-surface-container-high/70 border-b border-outline-variant/50 flex items-center justify-between">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-outline"></span>
+                  <span class="w-2 h-2 rounded-full bg-outline"></span>
+                  <span class="w-2 h-2 rounded-full bg-primary-container"></span>
+                </div>
+                <span class="font-label text-label-sm text-outline">pulseos.io/cohorts</span>
+                <span class="font-label text-label-sm text-primary">DESKTOP</span>
+              </div>
+              <div class="p-4 flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <p class="font-label text-label-sm text-outline">MRR Expansion</p>
+                    <p class="font-headline text-title-lg text-on-surface tabular-nums">$892,400</p>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-success/15 text-success font-label text-label-sm tabular-nums">+24.6% MoM</span>
+                </div>
+                <div class="grid grid-cols-6 gap-2 items-end h-20 pt-2">
+                  <div class="bg-surface-container-high rounded-sm h-8"></div>
+                  <div class="bg-surface-container-high rounded-sm h-10"></div>
+                  <div class="bg-secondary-container rounded-sm h-12"></div>
+                  <div class="bg-secondary-container rounded-sm h-14"></div>
+                  <div class="bg-primary-container rounded-sm h-16"></div>
+                  <div class="bg-primary rounded-sm h-20"></div>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-4">
+              <div>
+                <h3 class="font-headline text-title-lg text-on-surface">PulseOS — SaaS Telemetry</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Multi-tenant billing, cohort retention &amp; real-time revenue engine</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-surface-container-high text-primary font-label text-label-sm shrink-0">SaaS</span>
+            </div>
+          </article>
+
+          <!-- 2. E-Commerce (Browser Frame with Product Image) -->
+          <article data-category="ecommerce" class="showcase-card h-full rounded-xl bg-surface-container border border-outline-variant p-6 flex flex-col justify-between gap-5 transition-transform duration-card-lift ease-card-lift hover:-translate-y-1 hover:border-primary/60">
+            <div class="rounded-lg bg-surface-container-lowest border border-outline-variant/70 overflow-hidden">
+              <div class="px-3.5 py-2 bg-surface-container-high/70 border-b border-outline-variant/50 flex items-center justify-between">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-outline"></span>
+                  <span class="w-2 h-2 rounded-full bg-outline"></span>
+                  <span class="w-2 h-2 rounded-full bg-primary-container"></span>
+                </div>
+                <span class="font-label text-label-sm text-outline">kinetix.store/apex-v2</span>
+                <span class="font-label text-label-sm text-primary">STOREFRONT</span>
+              </div>
+              <div class="p-4 grid grid-cols-12 gap-4 items-center">
+                <div class="col-span-6">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrC69RBK9jLGdG7RhP6VtUpctkP0MRTdBC4bwHDr0XEcFxejJBXC5NGziJ62G3G3wyCfB18K28b7wBY4YtBDrVC5ZfYNE5NZOZQxWrtyGELoXPk9DUEM8hfEjtsovE7SsaFQIn5eBvA58vS0ZCxGODLU6qblBdjpqbcemaR9zkhg0GHPLWuTNt_gnkZhsY_hxoRP4fkU0Qm3mrXXOV6MOuBRGYRG8u_GVPLh9KWKnpTUA-FnLfGZ9FeetIJ1PA" alt="Kinetix Apex V2 technical running sneaker" class="w-full h-32 object-cover rounded-md">
+                </div>
+                <div class="col-span-6 flex flex-col gap-2">
+                  <span class="font-label text-label-sm text-primary">DROP 04 · CARBON</span>
+                  <p class="font-headline text-title-md text-on-surface">Apex Runner V2</p>
+                  <p class="font-headline text-title-lg text-on-surface tabular-nums">$240.00</p>
+                  <div class="flex items-center gap-1.5 pt-1">
+                    <span class="px-2 py-0.5 rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm">US 9</span>
+                    <span class="px-2 py-0.5 rounded-sm bg-surface-container-high text-on-surface-variant font-label text-label-sm">US 10</span>
+                    <span class="px-2 py-0.5 rounded-sm bg-surface-container-high text-on-surface-variant font-label text-label-sm">US 11</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-4">
+              <div>
+                <h3 class="font-headline text-title-lg text-on-surface">Kinetix — Luxury E-Commerce</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">High-converting product detail page with instant size &amp; cart drawer</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-surface-container-high text-primary font-label text-label-sm shrink-0">E-Commerce</span>
+            </div>
+          </article>
+
+          <!-- 3. Banking App (Mobile Device Frame) -->
+          <article data-category="banking" class="showcase-card h-full rounded-xl bg-surface-container border border-outline-variant p-6 flex flex-col justify-between gap-5 transition-transform duration-card-lift ease-card-lift hover:-translate-y-1 hover:border-primary/60">
+            <div class="rounded-lg bg-surface-container-lowest border border-outline-variant/70 p-4 flex items-center justify-center">
+              <div class="w-full max-w-xs rounded-xl bg-surface-container-low border-2 border-outline-variant p-3.5 flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-on-surface-variant">9:41</span>
+                  <div class="w-14 h-1.5 rounded-full bg-surface-container-highest"></div>
+                  <span class="material-symbols-outlined text-body-sm text-primary" aria-hidden="true">wifi</span>
+                </div>
+                <div class="rounded-md bg-gradient-to-r from-secondary-container to-primary-container/40 p-3 flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-on-surface">AVAILABLE LIQUIDITY</span>
+                  <span class="font-headline text-headline-md text-on-surface tabular-nums">$148,920.40</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div class="px-3 py-2 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center gap-1.5 font-label text-label-sm">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">send</span>
+                    <span>Transfer</span>
+                  </div>
+                  <div class="px-3 py-2 rounded-md bg-surface-container-high text-on-surface flex items-center justify-center gap-1.5 font-label text-label-sm">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">credit_card</span>
+                    <span>Freeze Card</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-4">
+              <div>
+                <h3 class="font-headline text-title-lg text-on-surface">NovaPay — Mobile Banking</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Biometric treasury app with instant FX &amp; virtual card controls</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-surface-container-high text-primary font-label text-label-sm shrink-0">Banking</span>
+            </div>
+          </article>
+
+          <!-- 4. Healthcare Dashboard (Browser Frame) -->
+          <article data-category="healthcare" class="showcase-card h-full rounded-xl bg-surface-container border border-outline-variant p-6 flex flex-col justify-between gap-5 transition-transform duration-card-lift ease-card-lift hover:-translate-y-1 hover:border-primary/60">
+            <div class="rounded-lg bg-surface-container-lowest border border-outline-variant/70 overflow-hidden">
+              <div class="px-3.5 py-2 bg-surface-container-high/70 border-b border-outline-variant/50 flex items-center justify-between">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-outline"></span>
+                  <span class="w-2 h-2 rounded-full bg-outline"></span>
+                  <span class="w-2 h-2 rounded-full bg-success"></span>
+                </div>
+                <span class="font-label text-label-sm text-outline">vitalsmd.org / icu-ward-4</span>
+                <span class="font-label text-label-sm text-success">MONITORING</span>
+              </div>
+              <div class="p-4 flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-label text-label-sm">EM</span>
+                    <div>
+                      <p class="font-headline text-title-md text-on-surface">Elena Martinez · Bed 04</p>
+                      <p class="font-label text-label-sm text-outline">Post-Op Telemetry · Stable</p>
+                    </div>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-success/15 text-success font-label text-label-sm">98% SpO2</span>
+                </div>
+                <svg viewBox="0 0 320 48" class="w-full h-12" role="img" aria-label="ECG waveform telemetry">
+                  <polyline points="0,28 40,28 52,10 64,42 76,20 88,28 140,28 152,8 164,44 176,18 188,28 240,28 252,12 264,40 276,22 288,28 320,28" fill="none" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                </svg>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-4">
+              <div>
+                <h3 class="font-headline text-title-lg text-on-surface">VitalsMD — Healthcare Triage</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">High-contrast ICU telemetry &amp; AI diagnostic summary console</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-surface-container-high text-primary font-label text-label-sm shrink-0">Healthcare</span>
+            </div>
+          </article>
+
+          <!-- 5. Real Estate (Browser Frame with Villa Image) -->
+          <article data-category="realestate" class="showcase-card h-full rounded-xl bg-surface-container border border-outline-variant p-6 flex flex-col justify-between gap-5 transition-transform duration-card-lift ease-card-lift hover:-translate-y-1 hover:border-primary/60">
+            <div class="rounded-lg bg-surface-container-lowest border border-outline-variant/70 overflow-hidden">
+              <div class="px-3.5 py-2 bg-surface-container-high/70 border-b border-outline-variant/50 flex items-center justify-between">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-outline"></span>
+                  <span class="w-2 h-2 rounded-full bg-outline"></span>
+                  <span class="w-2 h-2 rounded-full bg-primary-container"></span>
+                </div>
+                <span class="font-label text-label-sm text-outline">atelier-estates.com/malibu</span>
+                <span class="font-label text-label-sm text-primary">3D TOUR</span>
+              </div>
+              <div class="p-4 flex flex-col gap-3">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrALWHIyb-GMc6PHdeh1c8eIuHMtSt3uJXk_yrM8OigSCJeO1EdIu9g7KQIh8cqBi3qBlig85hxiA5zgFc3kkGVrlZmsEmHfSvdY7zGNCuj8ak5P4_l42V5fxidNsK_FfKxOHRYbzErfVl0879J-pI8Pxsr--JtSVdpfpf5MX_TAsMdGK-a6UcIjujiX45EKbd6X6jAhsgtXHB5Esia_M6WJMQEPVwwe9BCriVa7GFZN9tyVDgme8n_0Cyc" alt="Minimalist brutalist concrete luxury villa at twilight" class="w-full h-32 object-cover rounded-md">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <p class="font-headline text-title-md text-on-surface">Villa Solis, Malibu CA</p>
+                    <p class="font-label text-label-sm text-outline">5 Bed · 6.5 Bath · 6,400 sq ft</p>
+                  </div>
+                  <span class="font-headline text-title-lg text-primary tabular-nums">$4.85M</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-4">
+              <div>
+                <h3 class="font-headline text-title-lg text-on-surface">Atelier — Luxury Real Estate</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Spatial property explorer with twilight media &amp; mortgage calculator</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-surface-container-high text-primary font-label text-label-sm shrink-0">Real Estate</span>
+            </div>
+          </article>
+
+          <!-- 6. Travel Booking (Mobile/Tablet Frame with Kyoto Image) -->
+          <article data-category="travel" class="showcase-card h-full rounded-xl bg-surface-container border border-outline-variant p-6 flex flex-col justify-between gap-5 transition-transform duration-card-lift ease-card-lift hover:-translate-y-1 hover:border-primary/60">
+            <div class="rounded-lg bg-surface-container-lowest border border-outline-variant/70 overflow-hidden">
+              <div class="px-3.5 py-2 bg-surface-container-high/70 border-b border-outline-variant/50 flex items-center justify-between">
+                <span class="font-label text-label-sm text-outline">kanso.travel / kyoto</span>
+                <span class="font-label text-label-sm text-tertiary tabular-nums">4.96 ★ (184)</span>
+              </div>
+              <div class="p-4 flex flex-col gap-3">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBLYqOI_57JeluhcGH-LZWexqiX0kC2FYiWBSMM9fvQMfFDHN5QGAG-bDx3wgnUSnidcZCpW4v4XcmyueHX50alZU31W43ZcaxxRYx6wibKi8t5ztiDMHnc-Yhcm861tWz06eDeTfMaLFIGFPUbMZN8mmYaWdZA_O3TbUjyo5aOlJmHyfXphfUHVpp43cKQlInbeAolV0Kh3zgobpBEhLXr0W4vczTMI7bBrgPnzJRHFyha-bPBRA" alt="Contemporary Kyoto ryokan terrace at twilight" class="w-full h-32 object-cover rounded-md">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <p class="font-headline text-title-md text-on-surface">Higashiyama Glass Ryokan</p>
+                    <p class="font-label text-label-sm text-outline">Oct 14 – Oct 19 · 2 Guests</p>
+                  </div>
+                  <span class="px-3 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums">$420/nt</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-4">
+              <div>
+                <h3 class="font-headline text-title-lg text-on-surface">Kanso — Travel Booking</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Editorial boutique stay discovery with frictionless date &amp; FX checkout</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-surface-container-high text-primary font-label text-label-sm shrink-0">Travel</span>
+            </div>
+          </article>
+
+          <!-- 7. Food Delivery (Mobile Frame with Ramen Image) -->
+          <article data-category="food" class="showcase-card h-full rounded-xl bg-surface-container border border-outline-variant p-6 flex flex-col justify-between gap-5 transition-transform duration-card-lift ease-card-lift hover:-translate-y-1 hover:border-primary/60">
+            <div class="rounded-lg bg-surface-container-lowest border border-outline-variant/70 p-4 flex items-center justify-center">
+              <div class="w-full max-w-sm rounded-xl bg-surface-container-low border-2 border-outline-variant p-3 flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-primary">UMAMI EXPRESS</span>
+                  <span class="px-2 py-0.5 rounded-full bg-success/15 text-success font-label text-label-sm tabular-nums">18 min ETA</span>
+                </div>
+                <div class="grid grid-cols-12 gap-3 items-center">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDqWZTJGbjLn34iF7rx6DSFxg05_4jq1yBb1UlAxuo-1jZWustv5aIrsSv-oMsHvJbG_xwd1leY0mSSwtpYciNtUDcs-aYmtOUCUqt_omZehNP5cTN3X7WXzkDhshkGt8MGPUHay5DB2z5h0w-_aSQ3YXH-HCiv2dYw59u8yCUYS8U-4fFjkXjZO1h9RhwL-VFLceCQALyLO2wavnkBHMvwbzLmL1sV1RZIeP__kG6_BgZXXm8" alt="Artisanal truffle miso ramen bowl" class="col-span-5 w-full h-20 object-cover rounded-md">
+                  <div class="col-span-7 flex flex-col gap-1">
+                    <p class="font-headline text-title-md text-on-surface">Truffle Miso Ramen</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">Ajitama egg · Charred chashu</p>
+                    <p class="font-headline text-title-md text-primary tabular-nums">$22.50</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-4">
+              <div>
+                <h3 class="font-headline text-title-lg text-on-surface">Umami — Food Delivery</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Live courier ETA tracking, modifier sheets &amp; one-tap reorder</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-surface-container-high text-primary font-label text-label-sm shrink-0">Food Delivery</span>
+            </div>
+          </article>
+
+          <!-- 8. AI Dashboard (Browser Frame) -->
+          <article data-category="ai" class="showcase-card h-full rounded-xl bg-surface-container border border-outline-variant p-6 flex flex-col justify-between gap-5 transition-transform duration-card-lift ease-card-lift hover:-translate-y-1 hover:border-primary/60">
+            <div class="rounded-lg bg-surface-container-lowest border border-outline-variant/70 overflow-hidden">
+              <div class="px-3.5 py-2 bg-surface-container-high/70 border-b border-outline-variant/50 flex items-center justify-between">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-outline"></span>
+                  <span class="w-2 h-2 rounded-full bg-outline"></span>
+                  <span class="w-2 h-2 rounded-full bg-primary-container"></span>
+                </div>
+                <span class="font-label text-label-sm text-outline">cortex.ai / agent-evals</span>
+                <span class="font-label text-label-sm text-primary tabular-nums">140ms TTFT</span>
+              </div>
+              <div class="p-4 flex flex-col gap-3">
+                <div class="rounded-md bg-surface-container p-3 border border-primary/30 flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-primary text-title-md shrink-0" aria-hidden="true">auto_awesome</span>
+                  <p class="font-body text-body-sm text-on-surface">
+                    Synthesized 14,200 support tickets: checkout latency spikes correlate 94% with iOS 18 WebView cache misses.
+                  </p>
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                  <div class="p-2.5 rounded-sm bg-surface-container border border-outline-variant/40">
+                    <p class="font-label text-label-sm text-outline">Confidence</p>
+                    <p class="font-headline text-title-md text-success tabular-nums">96.4%</p>
+                  </div>
+                  <div class="p-2.5 rounded-sm bg-surface-container border border-outline-variant/40">
+                    <p class="font-label text-label-sm text-outline">Tokens/sec</p>
+                    <p class="font-headline text-title-md text-on-surface tabular-nums">184</p>
+                  </div>
+                  <div class="p-2.5 rounded-sm bg-surface-container border border-outline-variant/40">
+                    <p class="font-label text-label-sm text-outline">Eval Score</p>
+                    <p class="font-headline text-title-md text-primary tabular-nums">0.94</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-4">
+              <div>
+                <h3 class="font-headline text-title-lg text-on-surface">Cortex — AI Agent Workspace</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Streaming reasoning traces, citation cards &amp; eval telemetry</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-surface-container-high text-primary font-label text-label-sm shrink-0">AI Dashboard</span>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- 5. SKILLS SECTION -->
+      <section id="skills" class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-20 border-t border-outline-variant/40">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <div class="lg:col-span-4 flex flex-col gap-3">
+            <span class="font-label text-label-md text-primary uppercase tracking-wider">Capabilities</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+              Full-stack design craft from discovery to code.
+            </h2>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty">
+              Every engagement combines systems architecture, interactive prototyping, and production front-end standards.
+            </p>
+          </div>
+
+          <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+            <div class="rounded-xl bg-surface-container border border-outline-variant p-6 flex flex-col gap-4">
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">layers</span>
+                <h3 class="font-headline text-title-lg text-on-surface">Product &amp; UI/UX Systems</h3>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant">
+                Information architecture, multi-brand token systems, WCAG AA accessibility, and zero-drift Figma libraries.
+              </p>
+              <div class="flex flex-wrap gap-2 pt-2">
+                <span class="px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm">Figma Variables</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm">Design Tokens</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm">UX Research</span>
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-surface-container border border-outline-variant p-6 flex flex-col gap-4">
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">code</span>
+                <h3 class="font-headline text-title-lg text-on-surface">Prototyping &amp; Engineering</h3>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant">
+                Interactive micro-animations, responsive Tailwind &amp; React components, and hardware-accelerated motion.
+              </p>
+              <div class="flex flex-wrap gap-2 pt-2">
+                <span class="px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm">React / Next.js</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm">Tailwind CSS</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm">Framer Motion</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. DESIGN PROCESS SECTION -->
+      <section id="process" class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-20 border-t border-outline-variant/40">
+        <div class="flex flex-col gap-3 mb-12">
+          <span class="font-label text-label-md text-primary uppercase tracking-wider">Design Process</span>
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+            Four deliberate phases from ambiguity to launch.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+          <article class="h-full rounded-xl bg-surface-container-low border border-outline-variant p-6 flex flex-col gap-3">
+            <span class="font-label text-label-md text-primary tabular-nums">PHASE 01</span>
+            <h3 class="font-headline text-title-lg text-on-surface">Discover</h3>
+            <p class="font-body text-body-md text-on-surface-variant">
+              Stakeholder interviews, funnel telemetry audits, and competitive teardown to pinpoint high-leverage friction.
+            </p>
+          </article>
+
+          <article class="h-full rounded-xl bg-surface-container-low border border-outline-variant p-6 flex flex-col gap-3">
+            <span class="font-label text-label-md text-primary tabular-nums">PHASE 02</span>
+            <h3 class="font-headline text-title-lg text-on-surface">Architect</h3>
+            <p class="font-body text-body-md text-on-surface-variant">
+              Core user flows, edge-case state matrices, and information hierarchy validated before visual polish begins.
+            </p>
+          </article>
+
+          <article class="h-full rounded-xl bg-surface-container-low border border-outline-variant p-6 flex flex-col gap-3">
+            <span class="font-label text-label-md text-primary tabular-nums">PHASE 03</span>
+            <h3 class="font-headline text-title-lg text-on-surface">Craft</h3>
+            <p class="font-body text-body-md text-on-surface-variant">
+              High-fidelity UI, bespoke typography, interactive prototypes, and tokenized component kits built for scale.
+            </p>
+          </article>
+
+          <article class="h-full rounded-xl bg-surface-container-low border border-outline-variant p-6 flex flex-col gap-3">
+            <span class="font-label text-label-md text-primary tabular-nums">PHASE 04</span>
+            <h3 class="font-headline text-title-lg text-on-surface">Ship</h3>
+            <p class="font-body text-body-md text-on-surface-variant">
+              Direct engineering pairing, visual QA in production staging, and post-launch conversion instrumentation.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 7. TESTIMONIALS SECTION -->
+      <section id="testimonials" class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-20 border-t border-outline-variant/40">
+        <div class="flex flex-col gap-3 mb-12">
+          <span class="font-label text-label-md text-primary uppercase tracking-wider">Client Endorsements</span>
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+            Trusted by founders and product leaders.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+          <blockquote class="h-full rounded-xl bg-surface-container border border-outline-variant p-6 flex flex-col justify-between gap-6">
+            <p class="font-body text-body-md text-on-surface text-pretty">
+              “Kaelen rebuilt our entire enterprise telemetry experience in 14 weeks. Trial-to-paid conversion jumped 42% in the first quarter after launch.”
+            </p>
+            <footer class="pt-4 border-t border-outline-variant/50">
+              <p class="font-headline text-title-md text-on-surface">Marcus Chen</p>
+              <p class="font-label text-label-sm text-on-surface-variant">VP of Product, PulseOS</p>
+            </footer>
+          </blockquote>
+
+          <blockquote class="h-full rounded-xl bg-surface-container border border-outline-variant p-6 flex flex-col justify-between gap-6">
+            <p class="font-body text-body-md text-on-surface text-pretty">
+              “Rarely do you find a designer who thinks in both brand emotion and strict component tokens. Our engineering velocity doubled.”
+            </p>
+            <footer class="pt-4 border-t border-outline-variant/50">
+              <p class="font-headline text-title-md text-on-surface">Sora Takahashi</p>
+              <p class="font-label text-label-sm text-on-surface-variant">Head of Design, NovaPay</p>
+            </footer>
+          </blockquote>
+
+          <blockquote class="h-full rounded-xl bg-surface-container border border-outline-variant p-6 flex flex-col justify-between gap-6">
+            <p class="font-body text-body-md text-on-surface text-pretty">
+              “Clinicians immediately noticed the clarity of the new triage console. Zero visual fatigue during 12-hour shifts and 38% faster handoffs.”
+            </p>
+            <footer class="pt-4 border-t border-outline-variant/50">
+              <p class="font-headline text-title-md text-on-surface">Dr. Amara Okafor</p>
+              <p class="font-label text-label-sm text-on-surface-variant">Chief Medical Officer, VitalsMD</p>
+            </footer>
+          </blockquote>
+        </div>
+      </section>
+
+      <!-- 8. CONTACT SECTION -->
+      <section id="contact" class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-20 border-t border-outline-variant/40">
+        <div class="rounded-xl bg-surface-container border border-outline-variant p-8 md:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-5 flex flex-col gap-5">
+            <span class="font-label text-label-md text-primary uppercase tracking-wider">Start a Project</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+              Let&#39;s build something unforgettable together.
+            </h2>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty">
+              Currently booking Q1 product design sprints, design system architectures, and 0-to-1 MVP launches.
+            </p>
+
+            <div class="pt-2 flex flex-col gap-3">
+              <button id="copy-email-btn" type="button" class="inline-flex items-center justify-between gap-3 px-4 py-3 rounded-lg bg-surface-container-high border border-outline-variant text-on-surface hover:border-primary/60 transition-colors duration-state-change text-left">
+                <span class="font-label text-label-md">kaelen@vancestudio.design</span>
+                <span id="copy-email-label" class="font-label text-label-sm text-primary">Copy Email</span>
+              </button>
+              <span class="font-label text-label-sm text-outline">San Francisco, CA · Working Globally (PST / EST / CET)</span>
+            </div>
+          </div>
+
+          <form id="contact-form" class="lg:col-span-7 flex flex-col gap-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="flex flex-col gap-1.5">
+                <label for="contact-name" class="font-label text-label-md text-on-surface-variant">Your Name</label>
+                <input id="contact-name" type="text" required placeholder="Alex Rivera" class="rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-outline px-4 py-3 font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="contact-email" class="font-label text-label-md text-on-surface-variant">Work Email</label>
+                <input id="contact-email" type="email" required placeholder="alex@company.com" class="rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-outline px-4 py-3 font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <span class="font-label text-label-md text-on-surface-variant">Project Scope</span>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" class="scope-pill px-4 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-md transition-colors duration-state-change">SaaS Product</button>
+                <button type="button" class="scope-pill px-4 py-1.5 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant font-label text-label-md transition-colors duration-state-change">Design System</button>
+                <button type="button" class="scope-pill px-4 py-1.5 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant font-label text-label-md transition-colors duration-state-change">Mobile App</button>
+                <button type="button" class="scope-pill px-4 py-1.5 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant font-label text-label-md transition-colors duration-state-change">AI Interface</button>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="contact-brief" class="font-label text-label-md text-on-surface-variant">Project Brief</label>
+              <textarea id="contact-brief" rows="3" required placeholder="Tell me about your product timeline, goals, and key challenges..." class="rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-outline px-4 py-3 font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary"></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+              <span id="form-status" class="font-label text-label-md text-success hidden">Inquiry received — I&#39;ll respond within 24 hours.</span>
+              <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="ml-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-primary-container text-on-primary-container font-headline text-label-lg transition-transform duration-state-change ease-state-change hover:scale-[1.02] hover:bg-primary active:scale-[0.98]">
+                <span data-design-text-token="label-lg">Send Project Inquiry</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 9. FOOTER -->
+    <footer class="relative z-10 border-t border-outline-variant/50 bg-surface-container-lowest">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-10 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-3">
+          <span class="w-7 h-7 rounded-sm bg-primary-container text-on-primary-container flex items-center justify-center font-headline text-label-lg">V</span>
+          <span class="font-headline text-title-md text-on-surface">Vance Studio</span>
+          <span class="font-label text-label-sm text-outline">© 2026 Kaelen Vance</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-6 font-label text-label-md text-on-surface-variant">
+          <a href="#projects" class="hover:text-primary transition-colors duration-state-change">Case Studies</a>
+          <a href="#showcase" class="hover:text-primary transition-colors duration-state-change">Showcase</a>
+          <a href="#skills" class="hover:text-primary transition-colors duration-state-change">Skills</a>
+          <a href="#contact" class="hover:text-primary transition-colors duration-state-change">Contact</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Interactive Case Study Modal -->
+    <div id="case-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="hidden fixed inset-0 z-50 bg-scrim/80 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="w-full max-w-2xl rounded-xl bg-surface-container border border-outline-variant p-6 md:p-8 flex flex-col gap-5 shadow-2xl">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <span id="modal-tag" class="font-label text-label-md text-primary uppercase">CASE STUDY</span>
+            <h3 id="modal-title" class="font-headline text-headline-md text-on-surface mt-1">Project Title</h3>
+          </div>
+          <button id="close-modal-btn" type="button" aria-label="Close case study dialog" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-bright hover:text-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <p id="modal-summary" class="font-body text-body-md text-on-surface-variant"></p>
+
+        <div class="grid grid-cols-3 gap-4 p-4 rounded-lg bg-surface-container-low border border-outline-variant/60">
+          <div>
+            <p class="font-label text-label-sm text-outline">Impact</p>
+            <p id="modal-metric-1" class="font-headline text-title-lg text-success tabular-nums">+42%</p>
+          </div>
+          <div>
+            <p class="font-label text-label-sm text-outline">Timeline</p>
+            <p id="modal-metric-2" class="font-headline text-title-lg text-on-surface tabular-nums">14 Weeks</p>
+          </div>
+          <div>
+            <p class="font-label text-label-sm text-outline">Deliverables</p>
+            <p id="modal-metric-3" class="font-headline text-title-lg text-primary">System + App</p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-2">
+          <a href="#contact" id="modal-cta-link" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-primary-container text-on-primary-container font-headline text-label-lg hover:bg-primary">
+            <span data-design-text-token="label-lg">Discuss Similar Project</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // Mobile menu toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileBtn && mobileMenu) {
+      mobileBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden');
+        mobileBtn.setAttribute('aria-expanded', String(isHidden));
+      });
+    }
+
+    // Showcase industry filter
+    const filterButtons = document.querySelectorAll('.showcase-filter');
+    const showcaseCards = document.querySelectorAll('.showcase-card');
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+        filterButtons.forEach((b) => {
+          b.classList.remove('bg-primary-container', 'text-on-primary-container');
+          b.classList.add('bg-surface-container-high', 'border', 'border-outline-variant', 'text-on-surface-variant');
+        });
+        btn.classList.add('bg-primary-container', 'text-on-primary-container');
+        btn.classList.remove('bg-surface-container-high', 'border', 'border-outline-variant', 'text-on-surface-variant');
+
+        showcaseCards.forEach((card) => {
+          const cat = card.getAttribute('data-category');
+          if (filter === 'all' || cat === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Case study modal data & handlers
+    const caseData = {
+      pulseos: {
+        tag: 'SAAS TELEMETRY · 2025',
+        title: 'PulseOS Revenue Cloud',
+        summary: 'Consolidated fragmented billing, usage metering, and cohort retention into a single keyboard-first workspace. Built a 90-component token library in Figma and React.',
+        m1: '+42% Activation',
+        m2: '14 Weeks',
+        m3: 'System + Web'
+      },
+      novapay: {
+        tag: 'MOBILE BANKING · 2025',
+        title: 'NovaPay Global Treasury',
+        summary: 'Redesigned multi-currency virtual card issuance and biometric wire approvals, reducing average transfer completion from 90 seconds to 11 seconds.',
+        m1: '$2.1B Volume',
+        m2: '10 Weeks',
+        m3: 'iOS + Android'
+      },
+      vitalsmd: {
+        tag: 'CLINICAL AI · 2024',
+        title: 'VitalsMD Triage Console',
+        summary: 'Partnered with ICU physicians to create a zero-glare dark telemetry interface with automated anomaly highlighting and structured shift handoff notes.',
+        m1: '-38% Triage',
+        m2: '16 Weeks',
+        m3: 'Clinical Console'
+      }
+    };
+
+    const modal = document.getElementById('case-modal');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+    const modalCtaLink = document.getElementById('modal-cta-link');
+
+    document.querySelectorAll('.open-case-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-case-id');
+        const data = caseData[id];
+        if (!data || !modal) return;
+        document.getElementById('modal-tag').textContent = data.tag;
+        document.getElementById('modal-title').textContent = data.title;
+        document.getElementById('modal-summary').textContent = data.summary;
+        document.getElementById('modal-metric-1').textContent = data.m1;
+        document.getElementById('modal-metric-2').textContent = data.m2;
+        document.getElementById('modal-metric-3').textContent = data.m3;
+        modal.classList.remove('hidden');
+      });
+    });
+
+    if (closeModalBtn && modal) {
+      closeModalBtn.addEventListener('click', () => modal.classList.add('hidden'));
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.classList.add('hidden');
+      });
+    }
+    if (modalCtaLink && modal) {
+      modalCtaLink.addEventListener('click', () => modal.classList.add('hidden'));
+    }
+
+    // Contact scope pills & form submission
+    document.querySelectorAll('.scope-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const isSelected = pill.classList.contains('bg-primary-container');
+        if (isSelected) {
+          pill.classList.remove('bg-primary-container', 'text-on-primary-container');
+          pill.classList.add('bg-surface-container-high', 'border', 'border-outline-variant', 'text-on-surface-variant');
+        } else {
+          pill.classList.add('bg-primary-container', 'text-on-primary-container');
+          pill.classList.remove('bg-surface-container-high', 'border', 'border-outline-variant', 'text-on-surface-variant');
+        }
+      });
+    });
+
+    const contactForm = document.getElementById('contact-form');
+    const formStatus = document.getElementById('form-status');
+    if (contactForm && formStatus) {
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        formStatus.classList.remove('hidden');
+        contactForm.reset();
+      });
+    }
+
+    const copyEmailBtn = document.getElementById('copy-email-btn');
+    const copyEmailLabel = document.getElementById('copy-email-label');
+    if (copyEmailBtn && copyEmailLabel) {
+      copyEmailBtn.addEventListener('click', () => {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText('kaelen@vancestudio.design').catch(() => {});
+        }
+        copyEmailLabel.textContent = 'Copied!';
+        setTimeout(() => { copyEmailLabel.textContent = 'Copy Email'; }, 2000);
+      });
+    }
+  </script>
+
+
+</body></html>
